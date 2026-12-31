@@ -1,5 +1,11 @@
 from fastapi import FastAPI
 from backend.app.api.v1.endpoints import health,documents
+from backend.app.database.database import Base, engine
+
+# Import models before creating tables
+from backend.app.models.document import Document
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI( title="Enterprise AI Intelligence Platform",
     description="Enterprise document intelligence and AI automation platform",
